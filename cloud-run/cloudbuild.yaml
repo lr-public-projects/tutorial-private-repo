@@ -1,0 +1,46 @@
+# Cloud Build: baixa o pacote privado para wheelhouse/ e constrói imagem
+# Substituições esperadas:
+#  LOCATION, PROJECT_ID, _PY_REPO, _PKG_NAME, _IMAGE_REPO, _SERVICE_NAME
+substitutions:
+  _LOCATION: us-central1
+  _PROJECT_ID: drrs-gcp
+  _PY_REPO: shared-libs-repo
+  _PKG_NAME: shared-library-repo
+  _IMAGE_REPO: docker-repo
+  _SERVICE_NAME: private-repo-service
+
+steps:
+  # Passo 1: baixar wheel do pacote privado usando keyring do Artifact Registry
+  - name: python:3.12-slim
+    id: "download-private-wheel"
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        pip install --upgrade pip keyring keyrings.google-artifactregistry-auth
+        mkdir -p wheelhouse
+        pip download --dest wheelhouse --extra-index-url https://${_LOCATION}-python.pkg.dev/${_PROJECT_ID}/${_PY_REPO}/simple ${_PKG_NAME}==0.1.0
+
+  # Passo 2: build da imagem (o Dockerfile instala o pacote a partir de wheelhouse/)
+  - name: gcr.io/cloud-builders/docker
+    id: "build-image"
+    args:
+      - build
+      - -t
+      - ${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_IMAGE_REPO}/${_SERVICE_NAME}:cloudbuild-${SHORT_SHA}
+      - -t
+      - ${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_IMAGE_REPO}/${_SERVICE_NAME}:latest
+      - .
+      - '-f'
+      - Dockerfile
+
+  # Passo 3: push
+#  - name: gcr.io/cloud-builders/docker
+#    id: "push-image"
+#    args:
+#      - push
+#      - ${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_IMAGE_REPO}/${_SERVICE_NAME}:${COMMIT_SHA}
+
+images:
+  - ${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_IMAGE_REPO}/${_SERVICE_NAME}:cloudbuild-${SHORT_SHA}
+  - ${_LOCATION}-docker.pkg.dev/${_PROJECT_ID}/${_IMAGE_REPO}/${_SERVICE_NAME}:latest

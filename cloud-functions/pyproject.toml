@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "private-repo-function"
+version = "0.1.0"
+description = "Exemplo de private repo com Cloud Function"
+authors = ["Lucas Rosa <lucas.de.sio@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+functions-framework = "^3.9.2"
+shared-library-repo = "^0.1.0"
+
+
+[[tool.poetry.source]]
+name = "gcp-artifacts"
+url = "https://us-central1-python.pkg.dev/drrs-gcp/shared-libs-repo/simple/"
+priority = "supplemental"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

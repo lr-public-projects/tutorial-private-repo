@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "shared-library-repo"
+version = "0.1.0"
+description = "Exemplo de lib interna para GCP Artifact Registry"
+authors = ["Lucas Rosa <lucas.de.sio@gmail.com>"]
+readme = "README.md"
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+functions-framework = "^3.9.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+
+
+[[tool.poetry.source]]
+name = "gcp-artifacts"
+url = "https://us-central1-python.pkg.dev/drrs-gcp/shared-libs-repo/"
+priority = "primary"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
