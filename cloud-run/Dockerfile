@@ -1,22 +1,18 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-bullseye
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV GOOGLE_FUNCTION_TARGET=hello
+ENV PORT=8080
+ENV PATH="/usr/local/lib/python3.12/site-packages/bin:$PATH"
 
 WORKDIR /app
 
-# Instala deps do sistema que são comuns (melhora cache)
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+# Copy the virtual environment and the application source code from the builder stage
+COPY deps /usr/local/lib/python3.12/site-packages
+COPY cloud_run/ .
 
-# Copia wheelhouse gerado pelo Cloud Build (com o pacote privado)
-COPY wheelhouse /wheelhouse
+USER 33:33
 
-# Instala primeiro o pacote privado offline
-RUN pip install --no-cache-dir --find-links=/wheelhouse shared-library-repo==0.1.0
-
-# Instala deps públicas
-COPY requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt
-
-# Copia o app
-COPY ./app /app
-
-EXPOSE 8080
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
+# Run the functions-framework entrypoint
+CMD exec functions-framework --target ${GOOGLE_FUNCTION_TARGET} --port ${PORT}

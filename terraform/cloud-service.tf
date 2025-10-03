@@ -1,10 +1,16 @@
+data "google_artifact_registry_docker_image" "image" {
+  location      = "us-central1"
+  repository_id = var.docker_repo_name
+  image_name = "private-repo-service:latest"
+}
+
 resource "google_cloud_run_v2_service" "default" {
   name     = "private-repo-service"
   location = var.location
 
   template {
     containers {
-      image = "us-central1-docker.pkg.dev/drrs-gcp/docker-repo/private-repo-service:latest"
+      image = data.google_artifact_registry_docker_image.image.self_link
 
       resources {
         limits = {

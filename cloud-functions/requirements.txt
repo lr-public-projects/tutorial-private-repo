@@ -1,6 +1,0 @@
---extra-index-url=https://us-central1-python.pkg.dev/drrs-gcp/shared-libs-repo/simple/
-
-functions-framework==3.*
-keyring>=24
-keyrings.google-artifactregistry-auth>=1.1
-org-internal-utils==0.1.0
