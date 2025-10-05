@@ -1,6 +1,6 @@
 output "python_repository_url" {
   description = "The URL for the Python repository to be used with pip/twine."
-  value       = "https://${var.location}-python.pkg.dev/${var.project_id}/${google_artifact_registry_repository.python_repo.repository_id}/"
+  value       = "https://${var.location}-python.pkg.dev/${var.project_id}/${google_artifact_registry_repository.python_repo.repository_id}/simple/"
 }
 
 output "python_repository_id" {

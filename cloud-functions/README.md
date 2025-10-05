@@ -1,1 +1,0 @@
-poetry source add -psupplemental gcp-artifacts https://us-central1-python.pkg.dev/drrs-gcp/shared-libs-repo/simple/

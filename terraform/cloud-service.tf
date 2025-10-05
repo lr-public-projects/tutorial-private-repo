@@ -24,10 +24,6 @@ resource "google_cloud_run_v2_service" "default" {
   deletion_protection = false
 }
 
-# WARNING: This resource makes the Cloud Run service publicly accessible.
-# The service name "private-repo-service" suggests it might be intended to be private.
-# If you want to restrict access (e.g., to authenticated users or internal traffic),
-# you should REMOVE this block.
 resource "google_cloud_run_v2_service_iam_member" "noauth" {
   project  = google_cloud_run_v2_service.default.project
   location = google_cloud_run_v2_service.default.location
